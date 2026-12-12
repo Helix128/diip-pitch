@@ -47,6 +47,9 @@ section>img:not([style*="width:1280px"]),#glitch{translate:calc(var(--mx,0)*-9px
 .ui figcaption{margin-top:14px;font-size:22px;font-weight:600;color:#fff}.ui figcaption b{color:#ffce35;font-weight:800}
 .ui figure{width:372px;top:290px}.ui .f1{left:60px;rotate:-2deg}.ui .f2{left:454px;top:276px;rotate:1deg}.ui .f3{left:848px;rotate:-1deg}.ui figcaption{font-size:21px;line-height:1.25}
 .ui .f3 figcaption b{color:#92edee}
+
+.demo-url{position:absolute;left:62px;top:520px;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:16px;background:#080f2a;color:#fff;font:800 30px DM,sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 14px 30px #44190044;z-index:3}
+.demo-url span{background:#ffce35;color:#080f2a;font-size:20px;padding:6px 12px;border-radius:10px}
 </style><script id="fx">// Capa de animación de Diip.html. No cambia textos ni cifras: solo los anima hasta su estado original.
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -75,6 +78,7 @@ const order=[S(0),d0s,S(1),S(4),S(5),ui,S(7)]
 ;[2,3].forEach(n=>S(n).remove())
 {const g=S(6),h=document.createElement('div');h.hidden=true;h.append(...g.childNodes);g.replaceWith(h)}
 order.forEach(x=>main.append(x))
+{const u=document.createElement('a');u.className='demo-url';u.href='https://hackaconce26.vercel.app/';u.target='_blank';u.rel='noopener';u.innerHTML='<span>Pruébalo</span>hackaconce26.vercel.app';S(7).append(u)}
 const secs=[...document.querySelectorAll('section')]
 let step=0
 const dots=[...grid.children]
@@ -133,6 +137,7 @@ function enter(s,n,d0,id){
   if(el.tagName==='H1'){if(count(el,dl+400,id)){A(el,[{opacity:0,scale:.6,filter:'blur(18px)'},{opacity:1,scale:1,filter:'blur(0)'}],{delay:dl+300,duration:1200});return}
    split(el);const ws=el.querySelectorAll('.w');ws.forEach((w,j)=>A(w,[{opacity:0,translate:'0 .6em',rotate:'4deg',filter:'blur(12px)'},{opacity:1,translate:'0 0',rotate:'0deg',filter:'blur(0)'}],{delay:dl+120+j*60,duration:1000}))
    if(n===6)A(el,[{textShadow:'-9px 0 #ff3b6baa, 9px 0 #92edeeaa'},{textShadow:'4px 0 #ff3b6b77,-4px 0 #92edee77'},{textShadow:'0 0 #0000, 0 0 #0000'}],{delay:dl+250,duration:900,easing:'linear'});return}
+  if(el.classList.contains('demo-url')){A(el,[{opacity:0,translate:'0 30px',scale:.9},{opacity:1,translate:'0 0',scale:1}],{delay:d0+1100,duration:900,easing:'cubic-bezier(.34,1.4,.5,1)'});return}
   if(el.classList.contains('edit')){const c=count(el,dl+500,id),side=n===3?(l<640?-50:50):0
    A(el,[{opacity:0,translate:side+'px '+(side?0:24)+'px',filter:'blur(8px)',scale:c?.7:1},{opacity:1,translate:'0 0',filter:'blur(0)',scale:1}],{delay:dl+(c?380:260)+(n===3&&l>=640?140:0),duration:c?1100:900});return}
   if(el.id==='glitch'){A(el,[{clipPath:'inset(48% -60px 48% -60px round 24px)',scale:1.08},{clipPath:'inset(0 -60px -90px -60px round 24px)',scale:1}],{delay:dl,duration:1000,easing:IO});return}
